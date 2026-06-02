@@ -1,0 +1,26 @@
+
+<div class="row" *ngIf="getpostArr.length> 0; else nopost">
+    <div class="col-md-4 mb-4" *ngFor="let post of getpostArr; trackBy: trackByFun">
+        <div class="card h-100">
+            <div class="card-footer">
+                <h4>{{post.title}}</h4>
+            </div>
+            <div class="card-body">
+                <p>{{post.content}}</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <button 
+                (click)="onEdit(post)"
+                mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button>
+                <button
+                (click)="onRemove(post.id)"
+                mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #nopost>
+    <p class="alert alert-info">
+        No Students !!!
+    </p>
+</ng-template>
